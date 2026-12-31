@@ -9,6 +9,8 @@ const ROUTES = [
   "/projects/math-compass",
   "/projects/daybook",
   "/research",
+  "/research/no-music-is-inferior",
+  "/research/ralph-lauren-history-family-leadership-counterfeits",
   "/education",
   "/interests",
   "/library",

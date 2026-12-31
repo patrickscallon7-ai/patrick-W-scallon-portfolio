@@ -11,6 +11,7 @@ export default function SiteFooter() {
             <Link href="/" className="no-underline hover:underline">Home</Link>
             <Link href="/contact" className="no-underline hover:underline">Contact</Link>
             <a href={config.linkedin} target="_blank" rel="noopener noreferrer" className="no-underline hover:underline">LinkedIn</a>
+            <a href={config.instagram} target="_blank" rel="noopener noreferrer" className="no-underline hover:underline">Instagram</a>
           </nav>
         </div>
         <p className="max-w-md">

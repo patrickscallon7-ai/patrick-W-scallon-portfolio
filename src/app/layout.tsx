@@ -33,7 +33,7 @@ const personJsonLd = {
   name: config.name,
   url: config.site,
   description: config.description,
-  sameAs: [config.linkedin],
+  sameAs: [config.linkedin, config.instagram],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

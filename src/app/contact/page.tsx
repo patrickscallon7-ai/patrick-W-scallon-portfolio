@@ -33,6 +33,7 @@ export default function ContactPage() {
             </ul>
             <div className="btn-row mt-0">
               <a className="btn" href={config.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+              <a className="btn" href={config.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
           </aside>
         </div>

@@ -13,6 +13,7 @@ const config = {
   // Set NEXT_PUBLIC_SITE_URL in the deployment environment.
   site: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   linkedin: "https://www.linkedin.com/in/patrick-scallon-303199440",
+  instagram: "https://www.instagram.com/patrickwscallon/",
   mathCompassUrl: "https://math-compass-sigma.vercel.app/",
   daybookUrl:
     "https://ais-pre-gwzekvi6ztkfvs35a3rewt-588602026243.us-west1.run.app/",

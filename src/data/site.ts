@@ -1,12 +1,12 @@
 /**
- * All approved copy for the site. Only the three verified statistics
- * (STATS below) may carry numbers beyond dates, lesson counts and citations.
+ * All approved copy for the site. Only the verified statistics (STATS below)
+ * may carry numbers beyond dates, lesson counts and citations.
  */
 
 export const STATS = [
   { value: "2", label: "independent retail stores carry my products" },
   { value: "50", label: "Math Compass lessons across 10 learning tracks" },
-  { value: "6", label: "Claude Academy courses completed, with 4 completion badges" },
+  { value: "8", label: "Claude Academy courses completed, with 6 completion badges" },
 ] as const;
 
 export const NAV_LINKS = [
@@ -23,9 +23,9 @@ export const TERM_SHEET = [
   { label: "Focus", summary: "Finance, commercial real estate, business, technology and entrepreneurship." },
   { label: "Education", summary: "Liberty University, in progress. Tennessee State University New Farmer Academy, graduate." },
   { label: "Entrepreneurship", summary: "Chef King's Table, May 2020 to present, in Scotts Hill, Tennessee." },
-  { label: "Technology projects", summary: "Math Compass, an adaptive math platform. Daybook, a personal productivity workspace." },
+  { label: "Technology projects", summary: "Math Compass, a math learning platform. Daybook, a personal productivity workspace." },
   { label: "Real estate training", summary: "Project Destined: Level I completed, covering market and property analysis." },
-  { label: "Credentials", summary: "Six Claude Academy courses completed, four with completion badges." },
+  { label: "Credentials", summary: "Eight Claude Academy courses completed, six with completion badges." },
   { label: "Career objective", summary: "A career in global real estate and private equity, combining entrepreneurship with an international perspective." },
   { label: "Languages", summary: "Spanish, introductory study." },
 ] as const;
@@ -33,7 +33,7 @@ export const TERM_SHEET = [
 export const RIGHT_NOW = [
   "Continuing my education at Liberty University, including dual-enrollment and paralegal studies.",
   "Commercial real estate training with Project Destined: Level I completed; Level II valuation scheduled for January 15, 2027.",
-  "Four Claude Academy completion badges, issued December 29–30, 2026.",
+  "Eight Claude Academy courses completed, six with completion badges.",
 ] as const;
 
 export const SHAPED_ME = [
@@ -127,63 +127,112 @@ export const MILESTONES: readonly Milestone[] = [
     role: "Liberty University",
     body: "Pursuing education through Liberty, including dual-enrollment and paralegal studies, while developing my knowledge of commercial real estate, investment and artificial intelligence.",
     points: [
-      "Four Claude Academy completion badges, issued December 29–30, 2026.",
+      "Eight Claude Academy courses completed, six with completion badges.",
       "Upcoming: Level II valuation on January 15, 2027, and a Claude workshop.",
     ],
   },
 ];
 
-export type Badge = {
-  /** Course name, exactly as printed on the badge PDF. */
-  name: string;
-  provider: string;
-  /** Estimated time to complete the course. */
-  duration: string;
-  /** Issue date printed on the badge PDF. */
-  issued: string;
-  /** Verification link printed on the badge PDF. */
-  verifyUrl: string;
+export const CLAUDE_PROVIDER = "Anthropic, through Claude Academy";
+
+export type ClaudeCourse = {
+  /** Exact course title. */
+  title: string;
+  /** Estimated course length as listed. This is not a record of actual study time. */
+  estimatedLength: string;
+  lessons: number;
+  /** Material covered, shown as the skills the course teaches. */
+  skills: string;
+  /** Verification link printed on the badge. Omitted when no badge exists. */
+  verifyUrl?: string;
+  /** Badge PDF in /public, present only where the PDF was provided. */
+  pdf?: string;
+  /** Badge issue date as printed on the badge PDF. */
+  badgeIssued?: string;
+  /** Shown when the badge exists but its PDF was not provided. */
+  badgeNote?: string;
 };
 
-// Names, issue dates and verification links are read from the four badge PDFs.
-// Durations: the "Building effective human-agent teams (beta)" page on
-// academy.claude.com lists 5 lessons and 45 min. The other three durations come
-// from a third-party course catalogue that cites the Claude Academy course pages.
-export const CLAUDE_BADGES: readonly Badge[] = [
+export const CLAUDE_COURSES: readonly ClaudeCourse[] = [
   {
-    name: "AI Fluency: Framework and foundations",
-    provider: "Anthropic, through Claude Academy",
-    duration: "About 4 hours",
-    issued: "Badge issued December 29, 2026",
+    title: "AI Fluency: Framework and Foundations",
+    estimatedLength: "4 hours",
+    lessons: 14,
+    skills: "AI collaboration, prompting, delegation, evaluation and responsible AI",
     verifyUrl: "https://academy.claude.com/verify/0178c37718dbf2dbe33f44c022ad06e9",
+    pdf: "/assets/credentials/claude-academy-ai-fluency.pdf",
+    badgeIssued: "December 29, 2026",
   },
   {
-    name: "Claude 101",
-    provider: "Anthropic, through Claude Academy",
-    duration: "About 2.5 hours",
-    issued: "Badge issued December 30, 2026",
+    title: "Claude 101",
+    estimatedLength: "1.5 hours",
+    lessons: 9,
+    skills: "Research, productivity, projects, artifacts and AI-assisted work",
     verifyUrl: "https://academy.claude.com/verify/e979f27e72d75d89aff36fddecf4f98f",
+    pdf: "/assets/credentials/claude-academy-claude-101.pdf",
+    badgeIssued: "December 30, 2026",
   },
   {
-    name: "Claude Code 101",
-    provider: "Anthropic, through Claude Academy",
-    duration: "About 1.5 hours",
-    issued: "Badge issued December 30, 2026",
+    title: "Claude Code 101",
+    estimatedLength: "1.5 hours",
+    lessons: 12,
+    skills: "Coding agents, debugging, permissions, code review and development workflows",
     verifyUrl: "https://academy.claude.com/verify/fc6454c287c3b3faaf49ee6a03fdb82e",
+    pdf: "/assets/credentials/claude-academy-claude-code-101.pdf",
+    badgeIssued: "December 30, 2026",
   },
   {
-    name: "Building effective human-agent teams (beta)",
-    provider: "Anthropic, through Claude Academy",
-    duration: "5 lessons, 45 minutes",
-    issued: "Badge issued December 30, 2026",
+    title: "Building Effective Human-Agent Teams (Beta)",
+    estimatedLength: "45 minutes",
+    lessons: 5,
+    skills: "Human-agent collaboration, trust and human oversight",
     verifyUrl: "https://academy.claude.com/verify/c4ba2ef1d10eb1f247cfb7ad4180221f",
+    pdf: "/assets/credentials/claude-academy-human-agent-teams.pdf",
+    badgeIssued: "December 30, 2026",
+  },
+  {
+    title: "Introduction to Subagents",
+    estimatedLength: "30 minutes",
+    lessons: 4,
+    skills: "Specialized agents, task delegation and independent context",
+  },
+  {
+    title: "Introduction to Agent Skills",
+    estimatedLength: "1 hour",
+    lessons: 6,
+    skills: "Reusable instructions, agent skills and consistent workflows",
+  },
+  {
+    title: "Introduction to Claude Cowork",
+    estimatedLength: "2.5 hours",
+    lessons: 14,
+    skills: "Task delegation, file-based work, automation, plugins and permissions",
+    verifyUrl: "https://academy.claude.com/verify/23a3f1a09da13da345da6d58fc14de70",
+    badgeNote: "Verification link provided. The badge PDF is not on file, so the issue date is not shown here.",
+  },
+  {
+    title: "Introduction to Claude Tag",
+    estimatedLength: "2.5 hours",
+    lessons: 11,
+    skills: "Slack collaboration, shared instructions and recurring workflows",
+    verifyUrl: "https://academy.claude.com/verify/a4552f55bcf5fbb412a4f82383f9bd76",
+    pdf: "/assets/credentials/claude-academy-claude-tag.pdf",
+    badgeIssued: "December 30, 2026",
   },
 ];
 
-/** Completed Claude Academy courses with no badge or verification link provided. */
-export const CLAUDE_COURSES_NO_BADGE = [
-  { name: "Introduction to subagents" },
-  { name: "Introduction to agent skills" },
+/** Totals as stated for this portfolio: 8 courses, 75 lessons, 14 h 15 min estimated, 6 badges. */
+export const CLAUDE_TOTALS = {
+  courses: 8,
+  lessons: 75,
+  estimatedLength: "14 hours and 15 minutes",
+  badges: 6,
+} as const;
+
+/** Google credentials kept on the Education page. No PDF or verification link has been provided for either. */
+export const GOOGLE_CREDENTIALS = [
+  { name: "Google AI Professional Certificate" },
+  { name: "Google AI Essentials" },
 ] as const;
 
 export type Project = {
@@ -198,8 +247,13 @@ export type Project = {
   features: readonly string[];
   tech: readonly string[];
   skills: readonly string[];
+  intendedImpact: string;
+  /** Capabilities that are planned but not yet built. Listed apart from the features. */
+  planned?: readonly string[];
   tracks?: readonly string[];
   notice?: string;
+  /** Authentic app screenshots. Rendered only when files are provided. */
+  screenshots?: readonly { src: string; alt: string }[];
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -208,32 +262,33 @@ export const PROJECTS: readonly Project[] = [
     name: "Math Compass",
     kicker: "Educational technology · Live",
     summary:
-      "An adaptive math platform with 50 lessons across 10 tracks, practice and mastery tests, formula tools, and an AI coach for step-by-step help.",
+      "A math learning platform with 50 lessons across 10 tracks, practice, tests, formula tools and an AI coach for step-by-step help.",
     url: "", // filled from config at render time
     origin:
-      "Growing up as a Gold Star child in a military family, I experienced firsthand how frequent moves and changes in educational environments could create gaps in my learning. Mathematics was one of the subjects where those gaps became especially noticeable.",
+      "Math Compass was created because I grew up in a military family and experienced gaps in my education as a result of frequent moves. As a Gold Star child, I wanted to create something that would help students learn mathematics at their own pace, regardless of where they live or what their educational circumstances are.",
     problem:
       "Students who move often or change schools can miss foundations, and those gaps compound. Mathematics makes them especially visible.",
     solution:
-      "I created Math Compass so students can learn at their own pace, wherever they live, whatever their educational background and whatever their previous experience with mathematics. An adaptive diagnostic shows where to begin, and lessons, practice, tests and mastery checks build confidence step by step, so students progress without feeling left behind. The core lessons are free.",
+      "A diagnostic checkup records right, wrong and skipped answers and suggests where to begin. Lessons, practice, lesson tests and unit mastery checks then build skills step by step, and a mistakes review queue brings back missed questions for focused retries.",
     features: [
-      "Adaptive diagnostic checkup that records right, wrong and skipped answers and recommends where to start.",
-      "Lessons with core ideas, written guides, custom diagrams and worked examples with step-by-step solutions.",
-      "Practice, lesson tests and unit mastery quizzes, with in-progress attempts saved.",
-      "Daily warm-up, timed practice sprint and times-tables trainer.",
+      "Structured learning tracks: 50 lessons across 10 tracks, from number sense through calculus, linear algebra and discrete math.",
+      "A diagnostic checkup that records right, wrong and skipped answers and suggests a starting point.",
+      "Lessons with core ideas, written guides, diagrams and worked examples with step-by-step solutions.",
+      "Practice, lesson tests and unit mastery checks.",
       "A mistakes review queue for focused retries on missed questions.",
-      "Printable worksheets, and completion certificates with unique codes.",
-      "Progress tracking: mastery stats, study calendar, streaks, weekly goals, bookmarks and per-skill notes, with JSON backup and restore.",
-      "A formula library with interactive calculators, plus a memorize deck.",
-      "Visual labs: fraction bar comparator and number line explorer, plus a unit converter, calculator, scratchpad and focus timer.",
-      "AI coach with streaming text help, read-aloud replies and voice input.",
+      "Daily warm-up, timed practice sprint and times-tables trainer.",
+      "A formula library with interactive calculators and a memorize deck.",
+      "Visual labs with a fraction bar comparator and a number line explorer, plus a unit converter, calculator, scratchpad and focus timer.",
+      "Progress tracking: mastery stats, streaks, a weekly study goal, bookmarks and per-lesson notes, with a JSON backup export and import.",
+      "Printable worksheets and completion certificates with verification codes.",
+      "An AI Math Coach with streaming replies, read-aloud and voice input.",
     ],
     tech: [
-      "React 19, TypeScript, Vite 8 and Tailwind CSS v4 for the front end.",
-      "Firebase Auth and Cloud Firestore for optional sign-in and cross-device sync. Learning works offline with local storage, and local and cloud progress merge automatically.",
-      "Offline-capable progressive web app with Workbox: installable on iPhone, Android and desktop, with a cached app shell.",
-      "Server-side AI routes keep provider credentials on the server, away from the browser. Coach replies stream as they are generated, and voice input and read-aloud run through the same server layer.",
-      "Unit tests covering math utilities, validation and converters.",
+      "React 19, TypeScript, Vite 8 and Tailwind CSS 4 for the interface.",
+      "Firebase Authentication and Cloud Firestore for optional sign-in and sync across devices. Progress is saved locally first, and local and cloud progress are merged.",
+      "An installable progressive web app, built with Workbox so that its app shell and lessons remain available offline.",
+      "Server-side AI routes, deployed as serverless functions, keep the AI provider's credentials on the server. Coach replies stream as they are generated, and voice input and read-aloud use the same server layer.",
+      "Unit tests cover math utilities, validation and unit converters.",
     ],
     skills: [
       "Educational product design",
@@ -244,6 +299,8 @@ export const PROJECTS: readonly Project[] = [
       "AI integration",
       "Curriculum writing",
     ],
+    intendedImpact:
+      "Give students a place to rebuild mathematical foundations at their own pace, wherever they live and whatever their school history. Progress tracking and certificates with verification codes give students a clear record of what they have practiced and learned.",
     tracks: [
       "Number sense",
       "Fractions, decimals & percents",
@@ -256,37 +313,40 @@ export const PROJECTS: readonly Project[] = [
       "Calculus",
       "Linear algebra & discrete math",
     ],
+    screenshots: [],
   },
   {
     slug: "daybook",
     name: "Daybook",
     kicker: "Personal productivity · Preview",
     summary:
-      "An integrated daily workspace for schedules, habits, goals and life admin, with a personal assistant that proposes changes and waits for your approval.",
+      "An integrated personal productivity workspace for priorities, calendar, habits, goals, study and applications, with an Intelligent Personal Assistant that proposes changes and waits for your approval.",
     url: "",
     origin:
-      "I created Daybook because I felt I was falling behind with my personal schedule. I wanted to become more disciplined about fitness, skincare, personal care and waking up at a consistent time, even during summer when my routine was less structured.",
+      "I created Daybook because I felt behind with my personal schedule and wanted to develop greater consistency with my daily routines, fitness, skincare, schoolwork and personal responsibilities. I wanted one place where I could organize my life, stay disciplined and build habits that were meaningful to me.",
     problem:
-      "Responsibilities, habits and goals were spread across several separate applications, which made it harder to stay accountable to them.",
+      "Daily responsibilities, habits and goals were spread across separate tools, which made consistency harder to sustain.",
     solution:
-      "Rather than relying on several apps, I built one private, installable workspace that brings the day together. It was designed to help others create routines that work for their own lives, and its personal assistant helps plan the day while you stay in control of every change.",
+      "Daybook brings the day into one private, installable workspace. The Intelligent Personal Assistant helps plan, capture and review, and every change it proposes waits for approval before anything is changed.",
     features: [
-      "Today dashboard: live date and progress, a daily briefing with spoken playback, Top 3 priorities, tasks, deadlines and habits.",
-      "Intelligent Personal Assistant: chat grounded in your own data, with voice input, photo and screenshot analysis. The planner proposes schedule changes, and nothing changes until you approve.",
-      "Focus command center: customizable tabs for applications, a learning hub, a focus timer, a study log and goals.",
-      "Calendar: day, week and month views with conflict detection and optional Google Calendar sync.",
-      "Life hub: finance, contacts and follow-ups, and a private document reference vault.",
-      "Content planner: list, calendar, checklist and tracker views for ideas, filming dates and posting targets.",
-      "Fitness, skincare, hydration and routines, each optional and configurable.",
-      "Progress and weekly review: charts, a habit manager and an AI-generated weekly reflection.",
-      "Quick capture: type or dictate a thought, and the assistant sorts it into tasks, events, expenses, contacts, learning items, applications or notes.",
-      "Private accounts, first-time onboarding, a mobile-friendly installable PWA, and per-user settings.",
+      "Customizable dashboard: today's date, a daily briefing, Top 3 priorities, tasks, habits and upcoming events, with cards that can be shown or hidden.",
+      "Calendar with day, week and month views, conflict detection, and an optional Google Calendar connection.",
+      "Priorities and tasks, with the three most important items for each day set at the top.",
+      "Applications and career opportunities: track programs, applications and openings in one place.",
+      "Content planner with list, calendar, checklist and tracker views.",
+      "Focus command center with customizable tabs for applications, learning, a focus timer, study and goals.",
+      "Study tools, including a learning hub and a study log.",
+      "Fitness, skincare and habit tracking, each optional and configurable.",
+      "Quick capture for tasks, events, habits, notes, expenses, contacts, learning items and applications.",
+      "Intelligent Personal Assistant: chat, planning help, weekly reflection, and photo or screenshot analysis. Proposed changes wait for approval.",
+      "A guided, ten-step onboarding that personalizes the workspace.",
+      "Private accounts with sign-in, per-user data isolation, and an installable progressive web app.",
     ],
     tech: [
-      "React, Vite and Tailwind CSS for the front end, installable as a progressive web app.",
-      "Firebase Auth and Firestore for private accounts and per-user cloud sync. Each user's data stays isolated.",
-      "Server-side API endpoints, deployed serverless, power the assistant for chat, vision, planning, weekly review and quick capture.",
-      "Planned, not yet shipped: multi-model support for Claude, OpenAI, Gemini and a custom endpoint.",
+      "React and Vite for the interface, installable as a progressive web app.",
+      "Firebase Authentication and Firestore for private accounts and per-user cloud data.",
+      "Serverless API endpoints power the assistant for chat, image understanding, planning, weekly review and quick capture.",
+      "Proposed changes are stored with a pending status and applied only after the person approves them.",
     ],
     skills: [
       "Product design for individual routines",
@@ -295,48 +355,13 @@ export const PROJECTS: readonly Project[] = [
       "AI assistant design with approval steps",
       "Progressive web apps",
     ],
-    notice: "Preview, sign-in required until the permanent deployment is ready.",
-  },
-];
-
-export type Paper = {
-  slug: "ralph-lauren" | "no-music-is-inferior";
-  kicker: string;
-  title: string;
-  summary: string;
-  findings: readonly string[];
-  note: string;
-  playlist?: boolean;
-};
-
-export const PAPERS: readonly Paper[] = [
-  {
-    slug: "ralph-lauren",
-    kicker: "Finance · December 29, 2026",
-    title: "Ralph Lauren: history, family, leadership and counterfeits",
-    summary:
-      "A finance-minded look at how the company grew from a tie line in 1967 into a public company that the founder's family still shapes, how it fights counterfeits, and how the Polo name has been contested in court.",
-    findings: [
-      "Most voting power sits with the founder's family through Class B shares, according to the 2025 proxy statement.",
-      "Leadership pairs the founder, now executive chairman and chief creative officer, with an outside CEO.",
-      "Counterfeit enforcement cases in Italy, China and the United States, and a long dispute over the Polo name in South Africa.",
+    intendedImpact:
+      "Help people build routines that fit their own lives, with one place to see priorities, habits, schedules and goals. The assistant is designed to suggest and never impose, so people stay in control of their own plans.",
+    planned: [
+      "Multi-model AI integration, so the assistant can use more than one AI provider. Planned, not yet shipped. Today the assistant runs on a single model.",
     ],
-    note:
-      "Sources include company filings, court reports, trade press and Wikipedia. Company-published material shows one side, and the paper says so.",
-  },
-  {
-    slug: "no-music-is-inferior",
-    kicker: "Culture · December 29, 2026",
-    title: "No Music Is Inferior: Taste, Difference, and Belonging in Music",
-    summary:
-      "An argument that rankings of music usually say more about social position than about musical quality, supported by research on musical preference and a cross-cultural study of song.",
-    findings: [
-      "Research links music preferences to personality, and finds music in every society studied.",
-      "The paper draws on “Instagram note’s songs,” a Spotify playlist gathered over several months from notes posted by friends and accounts I follow. It is offered as an illustration, not proof.",
-      "It also names the limits of a non-random sample, and what evidence would change its conclusion.",
-    ],
-    note: "",
-    playlist: true,
+    notice: "Preview. Sign-in is required, so Daybook is not an open public demo.",
+    screenshots: [],
   },
 ];
 
@@ -345,10 +370,10 @@ export const LIBRARY = [
     paper: "No Music Is Inferior",
     sources: [
       "Benson, E. S. “You Are What You Listen To.” Monitor on Psychology, vol. 34, no. 7, July 2003. apa.org/monitor/julaug03/listen",
-      "Bourdieu, Pierre. Distinction. Cited for the idea that taste can signal social position.",
+      "Bourdieu, Pierre. Cited in the paper for the link between taste and social position. The full reference is still to be confirmed.",
       "Lonsdale, Adam J., and Adrian C. North. “Why Do We Listen to Music? A Uses and Gratifications Analysis.” British Journal of Psychology, vol. 102, no. 1, 2011. doi.org/10.1348/000712610X506831",
       "Mehr, Samuel A., et al. “Universality and Diversity in Human Song.” Science, vol. 366, no. 6468, 2019. doi.org/10.1126/science.aax0868",
-      "Rentfrow, Peter J., et al. “The Structure of Musical Preferences: A Five-Factor Model.” Journal of Personality and Social Psychology, 2011.",
+      "Rentfrow, Peter J., et al. “The Structure of Musical Preferences: A Five-Factor Model.” Journal of Personality and Social Psychology, vol. 100, 2011, pp. 1139–1157.",
       "Rentfrow, Peter J., and Samuel D. Gosling. “The Do Re Mi’s of Everyday Life.” Journal of Personality and Social Psychology, vol. 84, no. 6, 2003. doi.org/10.1037/0022-3514.84.6.1236",
       "Scallon, Patrick. “Instagram note’s songs.” Spotify playlist.",
     ],
